@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   ZingBites | Menu
+  </title>
+  <style>
+   * {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif
+}
+body {
+    background:#fffaf6;
+    color:#292522
+}
+.navbar {
+    padding:16px 7%;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 3px 14px #28190f14;
+    position:sticky;
+    top:0;
+    z-index:5
+}
+.logo {
+    font-size:29px;
+    font-weight:800;
+    color:#f36b21;
+    text-decoration:none
+}
+.logo span {
+    color:#292522
+}
+.nav-links {
+    display:flex;
+    gap:26px;
+    align-items:center
+}
+.nav-links a {
+    color:#39332f;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700
+}
+.nav-links a:hover {
+    color:#f36b21
+}
+.cart-link {
+    background:#fff0e7;
+    color:#e85d16!important;
+    padding:10px 15px;
+    border-radius:22px
+}
+.hero {
+    padding:55px 7%;
+    background:linear-gradient(110deg,#fff0e5,#fffaf6 65%,#ffe2cf)
+}
+.eyebrow {
+    display:inline-block;
+    background:#fff;
+    border:1px solid #ffd6c0;
+    color:#e85d16;
+    border-radius:20px;
+    padding:7px 13px;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px
+}
+.hero h1 {
+    font-size:clamp(32px,5vw,48px);
+    line-height:1.15;
+    margin:17px 0 12px
+}
+.hero h1 span {
+    color:#f36b21
+}
+.hero p {
+    max-width:620px;
+    color:#766d66;
+    line-height:1.7;
+    font-size:15px
+}
+.hero-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:22px
+}
+.hero-meta span {
+    background:white;
+    border:1px solid #f1dfd3;
+    border-radius:8px;
+    padding:10px 13px;
+    font-size:13px;
+    font-weight:bold
+}
+.content {
+    max-width:1500px;
+    margin:auto;
+    padding:40px 7% 60px
+}
+.heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:24px
+}
+.heading h2 {
+    font-size:27px;
+    margin-bottom:7px
+}
+.heading p {
+    font-size:14px;
+    color:#81766e
+}
+.count {
+    background:#fff0e7;
+    color:#e85d16;
+    padding:9px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold
+}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:23px
+}
+.card {
+    background:#fff;
+    border:1px solid #f0e6df;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 18px #3220140f;
+    transition:.2s
+}
+.card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px #3220141c
+}
+.image-wrap {
+    height:185px;
+    position:relative;
+    background:#fff0e5;
+    overflow:hidden
+}
+.food-image {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block
+}
+.menu-id,.category {
+    position:absolute;
+    top:12px;
+    border-radius:6px;
+    padding:6px 9px;
+    font-size:11px;
+    font-weight:bold
+}
+.menu-id {
+    left:12px;
+    background:#292522df;
+    color:#fff
+}
+.category {
+    right:12px;
+    background:#fff;
+    color:#e85d16;
+    border-radius:20px
+}
+.card-body {
+    padding:18px
+}
+.item-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:9px
+}
+.item-heading h3 {
+    font-size:19px;
+    line-height:1.3
+}
+.rating {
+    white-space:nowrap;
+    background:#eaf7ef;
+    color:#198754;
+    border-radius:6px;
+    padding:6px 8px;
+    font-size:12px;
+    font-weight:bold
+}
+.description {
+    min-height:40px;
+    color:#81766e;
+    font-size:13px;
+    line-height:1.6
+}
+.restaurant {
+    color:#8b5a3c;
+    font-size:12px;
+    font-weight:bold;
+    margin-top:12px
+}
+hr {
+    border:0;
+    border-top:1px solid #f1e9e3;
+    margin:15px 0 13px
+}
+.card-bottom {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px
+}
+.price {
+    font-size:21px;
+    font-weight:800
+}
+.button {
+    display:inline-block;
+    background:#f36b21;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:13px;
+    font-weight:bold
+}
+.button:hover {
+    background:#dc5814
+}
+.availability {
+    margin-top:10px;
+    font-size:12px;
+    font-weight:bold;
+    color:#198754
+}
+.image-path {
+    margin-top:7px;
+    min-height:0;
+    font-size:11px;
+    overflow-wrap:anywhere
+}
+.note {
+    margin-top:25px;
+    padding:15px 17px;
+    border-left:4px solid #f36b21;
+    border-radius:7px;
+    background:#fff2e9;
+    color:#725b4c;
+    font-size:13px;
+    line-height:1.6
+}
+.footer {
+    background:#292522;
+    color:#d9d0ca;
+    padding:27px 7%;
+    text-align:center;
+    font-size:13px;
+    line-height:1.8
+}
+.footer strong {
+    color:#ff8a4c
+}
+@media(max-width:1000px) {
+    .grid {
+        grid-template-columns:repeat(2,minmax(0,1fr))
+    }
+}
+@media(max-width:650px) {
+    .navbar {
+        padding:14px 5%;
+        flex-wrap:wrap
+    }
+    .logo {
+        font-size:25px
+    }
+    .nav-links {
+        width:100%;
+        justify-content:space-between;
+        gap:8px
+    }
+    .nav-links a {
+        font-size:12px
+    }
+    .hero {
+        padding:40px 5%
+    }
+    .content {
+        padding:30px 5% 45px
+    }
+    .grid {
+        grid-template-columns:1fr
+    }
+    .image-wrap {
+        height:210px
+    }
+}
+  </style>
+ </head>
+ <body>
+  <header class="navbar">
+   <a class="logo" href="home.html">
+    Zing
+    <span>
+     Bites
+    </span>
+   </a>
+   <nav class="nav-links">
+    <a href="home.html">
+     Home
+    </a>
+    <a href="restaurant.html">
+     Restaurants
+    </a>
+    <a href="menu.html">
+     Menu
+    </a>
+    <a class="cart-link" href="cart.html">
+     🛒 Cart
+    </a>
+   </nav>
+  </header>
+  <section class="hero">
+   <span class="eyebrow">
+    FRESHLY PREPARED &middot; DELIVERED WITH CARE
+   </span>
+   <h1>
+    Find your next
+    <span>
+     favourite meal.
+    </span>
+   </h1>
+   <p>
+    Explore delicious dishes from ZingBites restaurants. Check each item's details, price, rating, image and availability before choosing.
+   </p>
+   <div class="hero-meta">
+    <span>
+     🍽️ Delicious choices
+    </span>
+    <span>
+     ⭐ Customer ratings
+    </span>
+    <span>
+     🛵 Easy ordering
+    </span>
+   </div>
+  </section>
+  <main class="content">
+   <div class="heading">
+    <div>
+     <h2>
+      Popular Menu Items
+     </h2>
+     <p>
+      Explore dishes available from our restaurants.
+     </p>
+    </div>
+    <span class="count">
+     Sample menu &middot; 10 items
+    </span>
+   </div>
+   <section class="grid">
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Mini Idli" class="food-image" src="images/menu/mini-idli.jpg"/>
+      <span class="menu-id">
+       Menu ID: 1
+      </span>
+      <span class="category">
+       Breakfast
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Mini Idli
+       </h3>
+       <span class="rating">
+        &starf; 4.5
+       </span>
+      </div>
+      <p class="description">
+       Soft mini idlis served with traditional sambar.
+      </p>
+      <p class="restaurant">
+       A2B &middot; Restaurant ID: 1
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹60.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/mini-idli.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Masala Dosa" class="food-image" src="images/menu/masala-dosa.jpg"/>
+      <span class="menu-id">
+       Menu ID: 2
+      </span>
+      <span class="category">
+       South Indian
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Masala Dosa
+       </h3>
+       <span class="rating">
+        &starf; 4.6
+       </span>
+      </div>
+      <p class="description">
+       Crispy dosa filled with flavourful potato masala.
+      </p>
+      <p class="restaurant">
+       A2B &middot; Restaurant ID: 1
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹90.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/masala-dosa.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Margherita Pizza" class="food-image" src="images/menu/margherita-pizza.jpg"/>
+      <span class="menu-id">
+       Menu ID: 7
+      </span>
+      <span class="category">
+       Pizza
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Margherita Pizza
+       </h3>
+       <span class="rating">
+        &starf; 4.3
+       </span>
+      </div>
+      <p class="description">
+       Classic pizza topped with tomato sauce and cheese.
+      </p>
+      <p class="restaurant">
+       Domino's &middot; Restaurant ID: 2
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹149.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/margherita-pizza.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Farmhouse Pizza" class="food-image" src="images/menu/farmhouse-pizza.jpg"/>
+      <span class="menu-id">
+       Menu ID: 8
+      </span>
+      <span class="category">
+       Pizza
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Farmhouse Pizza
+       </h3>
+       <span class="rating">
+        &starf; 4.5
+       </span>
+      </div>
+      <p class="description">
+       Pizza loaded with fresh vegetables and melted cheese.
+      </p>
+      <p class="restaurant">
+       Domino's &middot; Restaurant ID: 2
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹249.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/farmhouse-pizza.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Chicken Zinger Burger" class="food-image" src="images/menu/chicken-zinger.jpg"/>
+      <span class="menu-id">
+       Menu ID: 12
+      </span>
+      <span class="category">
+       Burger
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Chicken Zinger Burger
+       </h3>
+       <span class="rating">
+        &starf; 4.5
+       </span>
+      </div>
+      <p class="description">
+       Crispy chicken burger with fresh lettuce and sauce.
+      </p>
+      <p class="restaurant">
+       KFC &middot; Restaurant ID: 3
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹199.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/chicken-zinger.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="McAloo Tikki Burger" class="food-image" src="images/menu/mcaloo-tikki.jpg"/>
+      <span class="menu-id">
+       Menu ID: 24
+      </span>
+      <span class="category">
+       Burger
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        McAloo Tikki Burger
+       </h3>
+       <span class="rating">
+        &starf; 4.3
+       </span>
+      </div>
+      <p class="description">
+       Crispy potato patty layered with tasty sauces.
+      </p>
+      <p class="restaurant">
+       McDonald's &middot; Restaurant ID: 4
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹59.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/mcaloo-tikki.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Onion Rava Dosa" class="food-image" src="images/menu/onion-rava-dosa.jpg"/>
+      <span class="menu-id">
+       Menu ID: 37
+      </span>
+      <span class="category">
+       South Indian
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Onion Rava Dosa
+       </h3>
+       <span class="rating">
+        &starf; 4.5
+       </span>
+      </div>
+      <p class="description">
+       Crispy rava dosa topped with chopped onions.
+      </p>
+      <p class="restaurant">
+       Sangeetha &middot; Restaurant ID: 5
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹100.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/onion-rava-dosa.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Ghee Roast" class="food-image" src="images/menu/ghee-roast.jpg"/>
+      <span class="menu-id">
+       Menu ID: 42
+      </span>
+      <span class="category">
+       South Indian
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Ghee Roast
+       </h3>
+       <span class="rating">
+        &starf; 4.7
+       </span>
+      </div>
+      <p class="description">
+       Golden, crispy dosa roasted with aromatic ghee.
+      </p>
+      <p class="restaurant">
+       Saravana Bhavan &middot; Restaurant ID: 6
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹120.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/ghee-roast.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Paneer Tikka Sub" class="food-image" src="images/menu/paneer-tikka-sub.jpg"/>
+      <span class="menu-id">
+       Menu ID: 44
+      </span>
+      <span class="category">
+       Sandwich
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Paneer Tikka Sub
+       </h3>
+       <span class="rating">
+        &starf; 4.5
+       </span>
+      </div>
+      <p class="description">
+       Paneer tikka with fresh vegetables in soft bread.
+      </p>
+      <p class="restaurant">
+       Subway &middot; Restaurant ID: 7
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹199.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/paneer-tikka-sub.jpg
+      </p>
+     </div>
+    </article>
+    <article class="card">
+     <div class="image-wrap">
+      <img alt="Chicken Biryani" class="food-image" src="images/menu/chicken-biryani.jpg"/>
+      <span class="menu-id">
+       Menu ID: 54
+      </span>
+      <span class="category">
+       Biryani
+      </span>
+     </div>
+     <div class="card-body">
+      <div class="item-heading">
+       <h3>
+        Chicken Biryani
+       </h3>
+       <span class="rating">
+        &starf; 4.6
+       </span>
+      </div>
+      <p class="description">
+       Fragrant spiced rice cooked with flavourful chicken.
+      </p>
+      <p class="restaurant">
+       Restaurant 8 &middot; Restaurant ID: 8
+      </p>
+      <hr/>
+      <div class="card-bottom">
+       <span class="price">
+        ₹220.00
+       </span>
+       <a class="button" href="cart.html">
+        Add to Cart
+       </a>
+      </div>
+      <p class="availability">
+       ● Available
+      </p>
+      <p class="description image-path">
+       Image path: images/menu/chicken-biryani.jpg
+      </p>
+     </div>
+    </article>
+   </section>
+   <div class="note">
+    <strong>
+     Development note:
+    </strong>
+    This is a static HTML preview with sample menu records. Replace the sample values and image paths with your database records when connecting this design to MenuServlet and menu.jsp. The Add to Cart links are placeholders; they do not add items to a cart without backend functionality.
+   </div>
+  </main>
+  <footer class="footer">
+   <p>
+    <strong>
+     ZingBites
+    </strong>
+    &mdash; Good food, good mood.
+   </p>
+   <p>
+    &copy; 2026 ZingBites. All rights reserved.
+   </p>
+  </footer>
+ </body>
+</html>
+

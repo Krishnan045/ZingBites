@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZingBites | Sign Up</title>
+
+<style>
+/* Reset browser defaults so the page layout stays consistent. */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Use ZingBites cream and orange colours across the full page. */
+body {
+	min-height: 100vh;
+	padding: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.12),
+		rgba(0, 0, 0, 0.65)),
+		url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1800");
+	font-family: Arial, Helvetica, sans-serif;
+	color: #292929;
+}
+
+/* Two-column layout: food showcase on the left and signup form on the right. */
+.signup-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+	width: 100%;
+	max-width: 1120px;
+	min-height: 690px;
+	overflow: hidden;
+	background: #fffdf9;
+	border: 1px solid #f0e2d4;
+	border-radius: 22px;
+	box-shadow: 0 22px 60px rgba(83, 48, 20, 0.13);
+}
+
+/* Left panel displays one large food photograph with a warm orange overlay. */
+.food-panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	min-height: 690px;
+	padding: 42px;
+	overflow: hidden;
+	isolation: isolate;
+	color: #ffffff;
+	background: #e87522;
+}
+
+/* Fill the entire left panel with a food photograph. */
+.food-panel-image {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Add a warm dark overlay so the white text remains readable. */
+.food-panel::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(50, 27, 12, 0.35),
+		rgba(50, 27, 12, 0.12) 42%, rgba(50, 27, 12, 0.78));
+}
+
+/* Keep the brand, promotional text, and footer above the photo. */
+.food-panel-content, .food-panel-footer {
+	position: relative;
+	z-index: 1;
+}
+
+/* Brand name and small brand mark at the top of the photo. */
+.brand-mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 52px;
+	font-size: 25px;
+	font-weight: 800;
+	letter-spacing: -0.5px;
+}
+
+/* White circular symbol beside the brand name. */
+.brand-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: #ffffff;
+	color: #ef741f;
+	font-size: 21px;
+}
+
+/* Large promotional heading on the food image. */
+.food-panel h1 {
+	max-width: 440px;
+	margin-bottom: 16px;
+	font-size: clamp(34px, 4vw, 50px);
+	line-height: 1.12;
+	letter-spacing: -1.2px;
+}
+
+/* Supporting message below the promotional heading. */
+.food-panel-content p {
+	max-width: 390px;
+	color: rgba(255, 255, 255, 0.94);
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+/* Small tagline at the bottom of the food image. */
+.food-panel-footer {
+	color: rgba(255, 255, 255, 0.94);
+	font-size: 13px;
+	letter-spacing: 0.2px;
+}
+
+/* Signup side keeps the form centred with comfortable spacing. */
+.form-panel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 42px 48px;
+	background: #fffdf9;
+}
+
+/* Limit the form width so labels and fields line up neatly. */
+.signup-container {
+	width: 100%;
+	max-width: 390px;
+}
+
+/* Brand heading above the signup form. */
+.brand-name {
+	margin-bottom: 8px;
+	color: #f07822;
+	text-align: center;
+	font-size: 30px;
+	font-weight: 800;
+	letter-spacing: -0.6px;
+}
+
+/* Signup title and supporting description. */
+.form-title {
+	margin-bottom: 7px;
+	text-align: center;
+	color: #292929;
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.form-description {
+	margin-bottom: 25px;
+	color: #81766e;
+	text-align: center;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* Put each label, input, and validation message in a vertical group. */
+.form-group {
+	margin-bottom: 15px;
+}
+
+/* Use consistent label alignment and typography. */
+.form-group label {
+	display: block;
+	margin-bottom: 7px;
+	color: #37312d;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+/* Give all input fields a consistent size and soft border. */
+.form-group input {
+	display: block;
+	width: 100%;
+	height: 45px;
+	padding: 0 13px;
+	border: 1px solid #e5ddd7;
+	border-radius: 8px;
+	outline: none;
+	background: #ffffff;
+	color: #292929;
+	font-size: 14px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Highlight the active input with the ZingBites orange colour. */
+.form-group input:focus {
+	border-color: #f07822;
+	box-shadow: 0 0 0 3px rgba(240, 120, 34, 0.13);
+}
+
+/* Match the role dropdown to the form's other input fields. */
+.form-group select {
+	display: block;
+	width: 100%;
+	height: 45px;
+	padding: 0 13px;
+	border: 1px solid #e5ddd7;
+	border-radius: 8px;
+	outline: none;
+	background: #ffffff;
+	color: #292929;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+/* Highlight the role dropdown when it receives focus. */
+.form-group select:focus {
+	border-color: #f07822;
+	box-shadow: 0 0 0 3px rgba(240, 120, 34, 0.13);
+}
+
+/* Keep placeholder text subtle and readable. */
+.form-group input::placeholder {
+	color: #aaa19a;
+}
+
+/* Explain username and password rules below the related fields. */
+.input-help {
+	display: block;
+	margin-top: 5px;
+	color: #817871;
+	font-size: 11px;
+	line-height: 1.45;
+}
+
+/* Show validation messages directly under the relevant input. */
+.error-message {
+	display: block;
+	min-height: 14px;
+	margin-top: 4px;
+	color: #c62828;
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+/* Make the Create Account button the main visual action. */
+.signup-button {
+	width: 100%;
+	min-height: 47px;
+	margin-top: 5px;
+	border: none;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #ff922f, #ed681b);
+	color: #ffffff;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 7px 16px rgba(240, 120, 34, 0.20);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Add a gentle lift when the pointer moves over the button. */
+.signup-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 20px rgba(240, 120, 34, 0.27);
+}
+
+/* Display the overall validation result below the button. */
+.form-status {
+	margin-top: 10px;
+	text-align: center;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* Align the login prompt below the signup form. */
+.login-text {
+	margin-top: 17px;
+	color: #81766e;
+	text-align: center;
+	font-size: 13px;
+}
+
+/* Highlight the login link with the theme orange. */
+.login-text a {
+	color: #e86f1c;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.login-text a:hover {
+	color: #c95412;
+	text-decoration: underline;
+}
+
+/* Stack the showcase above the form on tablets and smaller screens. */
+@media ( max-width : 900px) {
+	body {
+		padding: 18px;
+	}
+	.signup-layout {
+		grid-template-columns: 1fr;
+		max-width: 560px;
+	}
+	.food-panel {
+		min-height: auto;
+		padding: 30px;
+	}
+	.brand-mark {
+		margin-bottom: 28px;
+	}
+	.food-panel h1 {
+		max-width: 100%;
+		font-size: 35px;
+	}
+	.food-panel-footer {
+		margin-top: 10px;
+	}
+	.form-panel {
+		padding: 36px 30px 40px;
+	}
+}
+
+/* Use a single-column food gallery and tighter spacing on phones. */
+@media ( max-width : 480px) {
+	body {
+		padding: 10px;
+	}
+	.signup-layout {
+		border-radius: 15px;
+	}
+	.food-panel {
+		padding: 25px 22px;
+	}
+	.food-panel h1 {
+		font-size: 30px;
+	}
+	.form-panel {
+		padding: 30px 22px;
+	}
+	.form-title {
+		font-size: 22px;
+	}
+}
+</style>
+</head>
+
+<body>
+	<!-- Main split-screen wrapper for the food showcase and signup form. -->
+	<main class="signup-layout">
+
+		<!-- Left panel introduces ZingBites with food photography. -->
+		<section class="food-panel">
+			<div class="food-panel-content">
+				<div class="brand-mark">
+					<span class="brand-icon">✦</span> <span>ZingBites</span>
+				</div>
+
+				<h1>
+					Good food.<br>Good mood.
+				</h1>
+				<p>Discover delicious meals from your favourite restaurants.
+					Create your account and get ready to order something amazing.</p>
+			</div>
+
+			<!-- One large food photograph fills the left side of the signup page. -->
+			<img class="food-panel-image"
+				src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=85"
+				alt="Fresh colourful food bowl">
+
+			<p class="food-panel-footer">Fresh flavours. Easy ordering.
+				Delivered with care.</p>
+		</section>
+
+		<!-- Right panel contains the signup form. -->
+		<section class="form-panel">
+			<div class="signup-container">
+				<h1 class="brand-name">ZingBites</h1>
+				<h2 class="form-title">Create Your Account</h2>
+				<p class="form-description">Sign up to discover your favourite
+					food.</p>
+
+				<!-- The form is validated in JavaScript before registration. -->
+				<form id="signupForm" action="signupForm" method="post" novalidate>
+
+
+					<!-- Name field stores the user's full name. -->
+					<div class="form-group">
+						<label for="fullName">Name</label> <input type="text"
+							id="fullName" name="fullName" placeholder="Enter your full name"
+							autocomplete="name" maxlength="60" required> <small
+							class="error-message" id="nameError"></small>
+					</div>
+
+					<!-- Username must contain 4–20 letters, numbers, or underscores. -->
+					<div class="form-group">
+						<label for="username">Username</label> <input type="text"
+							id="username" name="username" placeholder="Choose a username"
+							autocomplete="username" minlength="4" maxlength="20"
+							pattern="[A-Za-z0-9_]{4,20}" required> <small
+							class="input-help">Use 4–20 characters: letters, numbers,
+							or underscore.</small> <small class="error-message" id="usernameError"></small>
+					</div>
+
+					<!-- Password requires uppercase, lowercase, number, and special character. -->
+					<div class="form-group">
+						<label for="password">Password</label> <input type="password"
+							id="password" name="password"
+							placeholder="Create a strong password"
+							autocomplete="new-password" minlength="8" required> <small
+							class="input-help"> Minimum 8 characters with uppercase,
+							lowercase, a number, and a special character. </small> <small
+							class="error-message" id="passwordError"></small>
+					</div>
+
+
+
+					<!-- Email field accepts a correctly formatted email address. -->
+					<div class="form-group">
+						<label for="email">Email</label> <input type="email" id="email"
+							name="email" placeholder="Enter your email address"
+							autocomplete="email" maxlength="100" required> <small
+							class="error-message" id="emailError"></small>
+					</div>
+
+					<!-- Phone field accepts a 10-digit Indian mobile number. -->
+					<div class="form-group">
+						<label for="phone">Phone</label> <input type="tel" id="phone"
+							name="phone" placeholder="Enter your 10-digit mobile number"
+							autocomplete="tel" inputmode="numeric" maxlength="10" required>
+						<small class="error-message" id="phoneError"></small>
+					</div>
+
+					<!-- Address field stores the user's delivery or contact address. -->
+					<div class="form-group">
+						<label for="address">Address</label>
+						<textarea id="address" name="address"
+							placeholder="Enter your complete address"
+							autocomplete="street-address" maxlength="250" rows="3" required></textarea>
+						<small class="error-message" id="addressError"></small>
+					</div>
+
+					<!-- User must choose one of the supported account roles. -->
+					<div class="form-group">
+						<label for="role">Role</label> <select id="role" name="role"
+							required>
+							<option value="">Select your role</option>
+							<option value="customer">Customer</option>
+							<option value="admin">Admin</option>
+							<option value="deliveryagent">Delivery Agent</option>
+						</select> <small class="error-message" id="roleError"></small>
+					</div>
+
+
+					<!-- Submit button starts validation for all five fields. -->
+					<button type="submit" class="signup-button">Create Account</button>
+					<p class="form-status" id="formStatus" aria-live="polite"></p>
+				</form>
+
+				<!-- Change login.html if your login page uses a different filename. -->
+				<p class="login-text">
+					Already have an account? <a href="login.html">Login</a>
+				</p>
+			</div>
+		</section>
+	</main>
+
+
+	<script>
+	signupForm.addEventListener("submit", function (event) {
+
+	    const isNameValid = validateName();
+	    const isUsernameValid = validateUsername();
+	    const isPasswordValid = validatePassword();
+	    const isEmailValid = validateEmail();
+	    const isPhoneValid = validatePhone();
+	    const isAddressValid = validateAddress();
+	    const isRoleValid = validateRole();
+
+	    if (
+	        isNameValid &&
+	        isUsernameValid &&
+	        isPasswordValid &&
+	        isEmailValid &&
+	        isPhoneValid &&
+	        isAddressValid &&
+	        isRoleValid
+	    ) {
+	        formStatus.style.color = "green";
+	        formStatus.textContent = "Creating your account...";
+	    } else {
+	        event.preventDefault();
+
+	        formStatus.style.color = "red";
+	        formStatus.textContent = "Please correct the errors above.";
+	    }
+	});
+    </script>
+
+</body>
+</html>
