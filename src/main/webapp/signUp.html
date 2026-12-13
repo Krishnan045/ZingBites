@@ -6,504 +6,676 @@
 <title>ZingBites | Sign Up</title>
 
 <style>
-/* Reset browser defaults so the page layout stays consistent. */
+/* =========================================
+   RESET & ZINGBITES THEME VARIABLES
+========================================= */
+
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
+	font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
 }
 
-/* Use ZingBites cream and orange colours across the full page. */
+:root {
+	--burgundy: #6E1E2B;
+	--burgundy-dark: #3B0E16;
+	--terracotta: #D96C45;
+	--mustard: #E8B44A;
+	--cream: #FAF7F0;
+	--white: #FFFFFF;
+	--espresso: #292820;
+	--warm-grey: #77766F;
+	--border: #E2DACB;
+	--red: #c62828;
+	--green: #1f8b4c;
+}
+
 body {
 	min-height: 100vh;
-	padding: 28px;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.12),
-		rgba(0, 0, 0, 0.65)),
-		url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1800");
-	font-family: Arial, Helvetica, sans-serif;
-	color: #292929;
-}
-
-/* Two-column layout: food showcase on the left and signup form on the right. */
-.signup-layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
-	width: 100%;
-	max-width: 1120px;
-	min-height: 690px;
-	overflow: hidden;
-	background: #fffdf9;
-	border: 1px solid #f0e2d4;
-	border-radius: 22px;
-	box-shadow: 0 22px 60px rgba(83, 48, 20, 0.13);
-}
-
-/* Left panel displays one large food photograph with a warm orange overlay. */
-.food-panel {
-	position: relative;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	min-height: 690px;
-	padding: 42px;
-	overflow: hidden;
-	isolation: isolate;
-	color: #ffffff;
-	background: #e87522;
-}
-
-/* Fill the entire left panel with a food photograph. */
-.food-panel-image {
-	position: absolute;
-	z-index: -2;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-/* Add a warm dark overlay so the white text remains readable. */
-.food-panel::after {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	inset: 0;
-	background: linear-gradient(180deg, rgba(50, 27, 12, 0.35),
-		rgba(50, 27, 12, 0.12) 42%, rgba(50, 27, 12, 0.78));
-}
-
-/* Keep the brand, promotional text, and footer above the photo. */
-.food-panel-content, .food-panel-footer {
+	justify-content: center;
+	align-items: center;
 	position: relative;
-	z-index: 1;
+	overflow-x: hidden;
+	background-color: var(--burgundy-dark);
+	padding: 90px 20px 44px;
 }
 
-/* Brand name and small brand mark at the top of the photo. */
-.brand-mark {
+/* =========================================
+   ANIMATED CINEMATIC BACKGROUND
+========================================= */
+
+.bg-layer {
+	position: fixed;
+	inset: 0;
+	background:
+		linear-gradient(135deg, rgba(59, 14, 22, 0.88) 0%, rgba(41, 40, 32, 0.78) 55%, rgba(110, 30, 43, 0.85) 100%),
+		url("images/banner/Login.png")
+		center / cover no-repeat;
+	z-index: 0;
+	animation: bgZoom 22s ease-in-out infinite alternate;
+}
+
+.orb {
+	position: fixed;
+	border-radius: 50%;
+	filter: blur(75px);
+	opacity: 0.42;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.orb-1 {
+	width: 340px;
+	height: 340px;
+	background: var(--terracotta);
+	top: -80px;
+	left: -60px;
+	animation: floatOrb 11s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+	width: 300px;
+	height: 300px;
+	background: var(--mustard);
+	bottom: -70px;
+	right: -50px;
+	animation: floatOrb 13s ease-in-out infinite alternate-reverse;
+}
+
+/* =========================================
+   MINIMAL FLOATING TOP BAR
+========================================= */
+
+.top-nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	padding: 20px 7%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	z-index: 10;
+	animation: navFade 0.7s ease both;
+}
+
+.nav-brand {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	margin-bottom: 52px;
-	font-size: 25px;
-	font-weight: 800;
+	text-decoration: none;
+	font-size: 26px;
+	font-weight: 900;
+	color: var(--white);
 	letter-spacing: -0.5px;
 }
 
-/* White circular symbol beside the brand name. */
-.brand-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 38px;
-	height: 38px;
+.nav-brand span {
+	color: var(--mustard);
+}
+
+.brand-dot {
+	width: 34px;
+	height: 34px;
 	border-radius: 50%;
-	background: #ffffff;
-	color: #ef741f;
-	font-size: 21px;
-}
-
-/* Large promotional heading on the food image. */
-.food-panel h1 {
-	max-width: 440px;
-	margin-bottom: 16px;
-	font-size: clamp(34px, 4vw, 50px);
-	line-height: 1.12;
-	letter-spacing: -1.2px;
-}
-
-/* Supporting message below the promotional heading. */
-.food-panel-content p {
-	max-width: 390px;
-	color: rgba(255, 255, 255, 0.94);
-	font-size: 15px;
-	line-height: 1.7;
-}
-
-/* Small tagline at the bottom of the food image. */
-.food-panel-footer {
-	color: rgba(255, 255, 255, 0.94);
-	font-size: 13px;
-	letter-spacing: 0.2px;
-}
-
-/* Signup side keeps the form centred with comfortable spacing. */
-.form-panel {
+	background: var(--mustard);
+	color: var(--espresso);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 42px 48px;
-	background: #fffdf9;
+	font-size: 17px;
+	font-weight: 900;
+	box-shadow: 0 4px 14px rgba(232, 180, 74, 0.4);
+	transition: transform 0.35s ease;
 }
 
-/* Limit the form width so labels and fields line up neatly. */
-.signup-container {
-	width: 100%;
-	max-width: 390px;
+.nav-brand:hover .brand-dot {
+	transform: rotate(90deg) scale(1.08);
 }
 
-/* Brand heading above the signup form. */
-.brand-name {
-	margin-bottom: 8px;
-	color: #f07822;
-	text-align: center;
-	font-size: 30px;
-	font-weight: 800;
-	letter-spacing: -0.6px;
-}
-
-/* Signup title and supporting description. */
-.form-title {
-	margin-bottom: 7px;
-	text-align: center;
-	color: #292929;
-	font-size: 24px;
-	font-weight: 700;
-}
-
-.form-description {
-	margin-bottom: 25px;
-	color: #81766e;
-	text-align: center;
-	font-size: 14px;
-	line-height: 1.6;
-}
-
-/* Put each label, input, and validation message in a vertical group. */
-.form-group {
-	margin-bottom: 15px;
-}
-
-/* Use consistent label alignment and typography. */
-.form-group label {
-	display: block;
-	margin-bottom: 7px;
-	color: #37312d;
+.home-pill {
+	text-decoration: none;
+	color: var(--cream);
 	font-size: 13px;
 	font-weight: 700;
+	padding: 9px 18px;
+	border-radius: 30px;
+	background: rgba(255, 255, 255, 0.10);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	transition: all 0.3s ease;
 }
 
-/* Give all input fields a consistent size and soft border. */
-.form-group input {
-	display: block;
-	width: 100%;
-	height: 45px;
-	padding: 0 13px;
-	border: 1px solid #e5ddd7;
-	border-radius: 8px;
-	outline: none;
-	background: #ffffff;
-	color: #292929;
-	font-size: 14px;
-	transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Highlight the active input with the ZingBites orange colour. */
-.form-group input:focus {
-	border-color: #f07822;
-	box-shadow: 0 0 0 3px rgba(240, 120, 34, 0.13);
-}
-
-/* Match the role dropdown to the form's other input fields. */
-.form-group select {
-	display: block;
-	width: 100%;
-	height: 45px;
-	padding: 0 13px;
-	border: 1px solid #e5ddd7;
-	border-radius: 8px;
-	outline: none;
-	background: #ffffff;
-	color: #292929;
-	font-size: 14px;
-	cursor: pointer;
-}
-
-/* Highlight the role dropdown when it receives focus. */
-.form-group select:focus {
-	border-color: #f07822;
-	box-shadow: 0 0 0 3px rgba(240, 120, 34, 0.13);
-}
-
-/* Keep placeholder text subtle and readable. */
-.form-group input::placeholder {
-	color: #aaa19a;
-}
-
-/* Explain username and password rules below the related fields. */
-.input-help {
-	display: block;
-	margin-top: 5px;
-	color: #817871;
-	font-size: 11px;
-	line-height: 1.45;
-}
-
-/* Show validation messages directly under the relevant input. */
-.error-message {
-	display: block;
-	min-height: 14px;
-	margin-top: 4px;
-	color: #c62828;
-	font-size: 11px;
-	line-height: 1.4;
-}
-
-/* Make the Create Account button the main visual action. */
-.signup-button {
-	width: 100%;
-	min-height: 47px;
-	margin-top: 5px;
-	border: none;
-	border-radius: 8px;
-	background: linear-gradient(135deg, #ff922f, #ed681b);
-	color: #ffffff;
-	font-size: 15px;
-	font-weight: 700;
-	cursor: pointer;
-	box-shadow: 0 7px 16px rgba(240, 120, 34, 0.20);
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Add a gentle lift when the pointer moves over the button. */
-.signup-button:hover {
+.home-pill:hover {
+	background: var(--terracotta);
+	border-color: var(--terracotta);
+	color: var(--white);
 	transform: translateY(-2px);
-	box-shadow: 0 10px 20px rgba(240, 120, 34, 0.27);
+	box-shadow: 0 8px 20px rgba(217, 108, 69, 0.35);
 }
 
-/* Display the overall validation result below the button. */
+/* =========================================
+   CENTERED FLOATING SIGNUP CARD
+========================================= */
+
+.auth-wrapper {
+	position: relative;
+	z-index: 5;
+	width: 100%;
+	max-width: 660px;
+}
+
+.auth-card {
+	position: relative;
+	background: rgba(250, 247, 240, 0.96);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	border: 1px solid rgba(255, 255, 255, 0.65);
+	border-radius: 26px;
+	padding: 38px 36px 32px;
+	box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+	overflow: hidden;
+	animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 5px;
+	background: linear-gradient(90deg, var(--burgundy), var(--terracotta), var(--mustard), var(--burgundy));
+	background-size: 200% 100%;
+	animation: barFlow 5s linear infinite;
+}
+
+.card-header {
+	text-align: center;
+	margin-bottom: 26px;
+	animation: fadeUp 0.65s ease 0.12s both;
+}
+
+.welcome-badge {
+	display: inline-block;
+	padding: 5px 14px;
+	border-radius: 20px;
+	background: rgba(110, 30, 43, 0.10);
+	color: var(--burgundy);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 1.8px;
+	text-transform: uppercase;
+	margin-bottom: 10px;
+}
+
+.card-header h1 {
+	font-size: 27px;
+	font-weight: 900;
+	color: var(--espresso);
+	margin-bottom: 5px;
+	letter-spacing: -0.4px;
+}
+
+.card-header p {
+	font-size: 13.5px;
+	color: var(--warm-grey);
+}
+
+/* =========================================
+   TWO-COLUMN FORM GRID & INPUTS
+========================================= */
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	column-gap: 18px;
+	row-gap: 14px;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.form-group.full-width {
+	grid-column: 1 / -1;
+}
+
+.form-group label {
+	color: var(--espresso);
+	font-size: 12.5px;
+	font-weight: 700;
+	margin-bottom: 6px;
+	letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+	width: 100%;
+	padding: 11px 14px;
+	border: 1.5px solid var(--border);
+	border-radius: 12px;
+	background: var(--white);
+	color: var(--espresso);
+	font-size: 13.5px;
+	font-weight: 600;
+	outline: none;
+	transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-group textarea {
+	resize: vertical;
+	min-height: 74px;
+}
+
+.form-group select {
+	cursor: pointer;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+	color: #a39e95;
+	font-weight: 500;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+	border-color: var(--terracotta);
+	box-shadow: 0 0 0 4px rgba(217, 108, 69, 0.13);
+}
+
+.input-help {
+	margin-top: 4px;
+	color: var(--warm-grey);
+	font-size: 11px;
+	line-height: 1.35;
+}
+
+.error-message {
+	min-height: 14px;
+	margin-top: 3px;
+	color: var(--red);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* =========================================
+   SHIMMER SUBMIT BUTTON
+========================================= */
+
+.signup-button {
+	position: relative;
+	width: 100%;
+	height: 50px;
+	margin-top: 16px;
+	border: none;
+	border-radius: 40px;
+	background: linear-gradient(135deg, var(--terracotta), #e58255);
+	color: var(--white);
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0.8px;
+	cursor: pointer;
+	overflow: hidden;
+	box-shadow: 0 12px 26px rgba(217, 108, 69, 0.35);
+	transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.signup-button::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 65%;
+	height: 100%;
+	background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+	transition: left 0.6s ease;
+}
+
+.signup-button:hover {
+	background: linear-gradient(135deg, var(--burgundy), #8a2738);
+	transform: translateY(-3px);
+	box-shadow: 0 16px 32px rgba(110, 30, 43, 0.38);
+}
+
+.signup-button:hover::before {
+	left: 130%;
+}
+
+.signup-button:active {
+	transform: scale(0.98);
+}
+
 .form-status {
 	margin-top: 10px;
 	text-align: center;
-	font-size: 12px;
-	line-height: 1.5;
-}
-
-/* Align the login prompt below the signup form. */
-.login-text {
-	margin-top: 17px;
-	color: #81766e;
-	text-align: center;
-	font-size: 13px;
-}
-
-/* Highlight the login link with the theme orange. */
-.login-text a {
-	color: #e86f1c;
+	font-size: 12.5px;
 	font-weight: 700;
+	min-height: 18px;
+}
+
+/* =========================================
+   LOGIN PROMPT & TRUST STRIP
+========================================= */
+
+.login-text {
+	margin-top: 16px;
+	text-align: center;
+	font-size: 13.5px;
+	color: var(--warm-grey);
+}
+
+.login-text a {
+	color: var(--burgundy);
+	font-weight: 800;
 	text-decoration: none;
+	margin-left: 4px;
+	transition: color 0.25s ease;
 }
 
 .login-text a:hover {
-	color: #c95412;
+	color: var(--terracotta);
 	text-decoration: underline;
 }
 
-/* Stack the showcase above the form on tablets and smaller screens. */
-@media ( max-width : 900px) {
-	body {
-		padding: 18px;
+.trust-strip {
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+	gap: 18px;
+	flex-wrap: wrap;
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(250, 247, 240, 0.84);
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+
+@keyframes bgZoom {
+	from { transform: scale(1.0); }
+	to { transform: scale(1.09); }
+}
+
+@keyframes floatOrb {
+	from { transform: translate(0, 0) scale(1); }
+	to { transform: translate(35px, 25px) scale(1.12); }
+}
+
+@keyframes navFade {
+	from { opacity: 0; transform: translateY(-16px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardReveal {
+	from { opacity: 0; transform: translateY(34px) scale(0.96); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeUp {
+	from { opacity: 0; transform: translateY(16px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes barFlow {
+	0% { background-position: 0% 50%; }
+	100% { background-position: 200% 50%; }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+	.top-nav {
+		padding: 16px 5%;
 	}
-	.signup-layout {
+
+	.nav-brand {
+		font-size: 22px;
+	}
+
+	.auth-card {
+		padding: 30px 22px 26px;
+		border-radius: 22px;
+	}
+
+	.form-grid {
 		grid-template-columns: 1fr;
-		max-width: 560px;
-	}
-	.food-panel {
-		min-height: auto;
-		padding: 30px;
-	}
-	.brand-mark {
-		margin-bottom: 28px;
-	}
-	.food-panel h1 {
-		max-width: 100%;
-		font-size: 35px;
-	}
-	.food-panel-footer {
-		margin-top: 10px;
-	}
-	.form-panel {
-		padding: 36px 30px 40px;
+		row-gap: 12px;
 	}
 }
 
-/* Use a single-column food gallery and tighter spacing on phones. */
-@media ( max-width : 480px) {
-	body {
-		padding: 10px;
-	}
-	.signup-layout {
-		border-radius: 15px;
-	}
-	.food-panel {
-		padding: 25px 22px;
-	}
-	.food-panel h1 {
-		font-size: 30px;
-	}
-	.form-panel {
-		padding: 30px 22px;
-	}
-	.form-title {
-		font-size: 22px;
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
 	}
 }
 </style>
 </head>
 
 <body>
-	<!-- Main split-screen wrapper for the food showcase and signup form. -->
-	<main class="signup-layout">
 
-		<!-- Left panel introduces ZingBites with food photography. -->
-		<section class="food-panel">
-			<div class="food-panel-content">
-				<div class="brand-mark">
-					<span class="brand-icon">✦</span> <span>ZingBites</span>
-				</div>
+	<!-- Animated Background & Orbs -->
+	<div class="bg-layer"></div>
+	<div class="orb orb-1"></div>
+	<div class="orb orb-2"></div>
 
-				<h1>
-					Good food.<br>Good mood.
-				</h1>
-				<p>Discover delicious meals from your favourite restaurants.
-					Create your account and get ready to order something amazing.</p>
+	<!-- Minimal Floating Header -->
+	<header class="top-nav">
+		<a href="RestaurantServlet" class="nav-brand">
+			<span class="brand-dot">✦</span>
+			Zing<span>Bites</span>
+		</a>
+		<a href="RestaurantServlet" class="home-pill">← Back to Home</a>
+	</header>
+
+	<!-- Centered Floating Signup Card -->
+	<main class="auth-wrapper">
+		<section class="auth-card">
+
+			<div class="card-header">
+				<span class="welcome-badge">Join ZingBites</span>
+				<h1>Create Your Account</h1>
+				<p>Sign up to discover delicious meals and enjoy effortless ordering.</p>
 			</div>
 
-			<!-- One large food photograph fills the left side of the signup page. -->
-			<img class="food-panel-image"
-				src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=85"
-				alt="Fresh colourful food bowl">
+			<form id="signupForm" action="signupForm" method="post" novalidate>
+				<div class="form-grid">
 
-			<p class="food-panel-footer">Fresh flavours. Easy ordering.
-				Delivered with care.</p>
-		</section>
-
-		<!-- Right panel contains the signup form. -->
-		<section class="form-panel">
-			<div class="signup-container">
-				<h1 class="brand-name">ZingBites</h1>
-				<h2 class="form-title">Create Your Account</h2>
-				<p class="form-description">Sign up to discover your favourite
-					food.</p>
-
-				<!-- The form is validated in JavaScript before registration. -->
-				<form id="signupForm" action="signupForm" method="post" novalidate>
-
-
-					<!-- Name field stores the user's full name. -->
+					<!-- Full Name -->
 					<div class="form-group">
-						<label for="fullName">Name</label> <input type="text"
-							id="fullName" name="fullName" placeholder="Enter your full name"
-							autocomplete="name" maxlength="60" required> <small
-							class="error-message" id="nameError"></small>
+						<label for="fullName">Full Name</label>
+						<input type="text" id="fullName" name="fullName"
+							placeholder="Enter your full name" autocomplete="name" maxlength="60" required>
+						<small class="error-message" id="nameError"></small>
 					</div>
 
-					<!-- Username must contain 4–20 letters, numbers, or underscores. -->
+					<!-- Username -->
 					<div class="form-group">
-						<label for="username">Username</label> <input type="text"
-							id="username" name="username" placeholder="Choose a username"
-							autocomplete="username" minlength="4" maxlength="20"
-							pattern="[A-Za-z0-9_]{4,20}" required> <small
-							class="input-help">Use 4–20 characters: letters, numbers,
-							or underscore.</small> <small class="error-message" id="usernameError"></small>
+						<label for="username">Username</label>
+						<input type="text" id="username" name="username"
+							placeholder="Choose a username" autocomplete="username"
+							minlength="4" maxlength="20" pattern="[A-Za-z0-9_]{4,20}" required>
+						<small class="input-help">4–20 chars: letters, numbers, or _</small>
+						<small class="error-message" id="usernameError"></small>
 					</div>
 
-					<!-- Password requires uppercase, lowercase, number, and special character. -->
+					<!-- Email -->
 					<div class="form-group">
-						<label for="password">Password</label> <input type="password"
-							id="password" name="password"
-							placeholder="Create a strong password"
-							autocomplete="new-password" minlength="8" required> <small
-							class="input-help"> Minimum 8 characters with uppercase,
-							lowercase, a number, and a special character. </small> <small
-							class="error-message" id="passwordError"></small>
+						<label for="email">Email Address</label>
+						<input type="email" id="email" name="email"
+							placeholder="Enter your email" autocomplete="email" maxlength="100" required>
+						<small class="error-message" id="emailError"></small>
 					</div>
 
-
-
-					<!-- Email field accepts a correctly formatted email address. -->
+					<!-- Phone -->
 					<div class="form-group">
-						<label for="email">Email</label> <input type="email" id="email"
-							name="email" placeholder="Enter your email address"
-							autocomplete="email" maxlength="100" required> <small
-							class="error-message" id="emailError"></small>
-					</div>
-
-					<!-- Phone field accepts a 10-digit Indian mobile number. -->
-					<div class="form-group">
-						<label for="phone">Phone</label> <input type="tel" id="phone"
-							name="phone" placeholder="Enter your 10-digit mobile number"
-							autocomplete="tel" inputmode="numeric" maxlength="10" required>
+						<label for="phone">Phone Number</label>
+						<input type="tel" id="phone" name="phone"
+							placeholder="10-digit mobile number" autocomplete="tel"
+							inputmode="numeric" maxlength="10" required>
 						<small class="error-message" id="phoneError"></small>
 					</div>
 
-					<!-- Address field stores the user's delivery or contact address. -->
+					<!-- Password -->
 					<div class="form-group">
-						<label for="address">Address</label>
-						<textarea id="address" name="address"
-							placeholder="Enter your complete address"
-							autocomplete="street-address" maxlength="250" rows="3" required></textarea>
-						<small class="error-message" id="addressError"></small>
+						<label for="password">Password</label>
+						<input type="password" id="password" name="password"
+							placeholder="Create a strong password" autocomplete="new-password" minlength="8" required>
+						<small class="input-help">Min 8 chars: A-Z, a-z, 0-9 &amp; symbol</small>
+						<small class="error-message" id="passwordError"></small>
 					</div>
 
-					<!-- User must choose one of the supported account roles. -->
+					<!-- Role -->
 					<div class="form-group">
-						<label for="role">Role</label> <select id="role" name="role"
-							required>
+						<label for="role">Account Role</label>
+						<select id="role" name="role" required>
 							<option value="">Select your role</option>
 							<option value="customer">Customer</option>
 							<option value="admin">Admin</option>
 							<option value="deliveryagent">Delivery Agent</option>
-						</select> <small class="error-message" id="roleError"></small>
+						</select>
+						<small class="error-message" id="roleError"></small>
 					</div>
 
+					<!-- Address (Full Width) -->
+					<div class="form-group full-width">
+						<label for="address">Delivery Address</label>
+						<textarea id="address" name="address"
+							placeholder="Enter your complete address"
+							autocomplete="street-address" maxlength="250" rows="2" required></textarea>
+						<small class="error-message" id="addressError"></small>
+					</div>
 
-					<!-- Submit button starts validation for all five fields. -->
-					<button type="submit" class="signup-button">Create Account</button>
-					<p class="form-status" id="formStatus" aria-live="polite"></p>
-				</form>
+				</div>
 
-				<!-- Change login.html if your login page uses a different filename. -->
-				<p class="login-text">
-					Already have an account? <a href="login.html">Login</a>
-				</p>
-			</div>
+				<button type="submit" class="signup-button">CREATE ACCOUNT</button>
+				<p class="form-status" id="formStatus" aria-live="polite"></p>
+			</form>
+
+			<p class="login-text">
+				Already have an account? <a href="login.html">Login</a>
+			</p>
+
 		</section>
+
+		<div class="trust-strip">
+			<span>🍽️ Freshly Prepared</span>
+			<span>🛵 Fast Delivery</span>
+			<span>🔒 Secure Checkout</span>
+		</div>
 	</main>
 
-
 	<script>
-	signupForm.addEventListener("submit", function (event) {
+		const signupForm = document.getElementById("signupForm");
+		const formStatus = document.getElementById("formStatus");
 
-	    const isNameValid = validateName();
-	    const isUsernameValid = validateUsername();
-	    const isPasswordValid = validatePassword();
-	    const isEmailValid = validateEmail();
-	    const isPhoneValid = validatePhone();
-	    const isAddressValid = validateAddress();
-	    const isRoleValid = validateRole();
+		function validateName() {
+			const val = document.getElementById("fullName").value.trim();
+			const err = document.getElementById("nameError");
+			if (val.length < 2) {
+				err.textContent = "Please enter your full name.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
 
-	    if (
-	        isNameValid &&
-	        isUsernameValid &&
-	        isPasswordValid &&
-	        isEmailValid &&
-	        isPhoneValid &&
-	        isAddressValid &&
-	        isRoleValid
-	    ) {
-	        formStatus.style.color = "green";
-	        formStatus.textContent = "Creating your account...";
-	    } else {
-	        event.preventDefault();
+		function validateUsername() {
+			const val = document.getElementById("username").value.trim();
+			const err = document.getElementById("usernameError");
+			if (!/^[A-Za-z0-9_]{4,20}$/.test(val)) {
+				err.textContent = "4–20 letters, numbers, or underscore only.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
 
-	        formStatus.style.color = "red";
-	        formStatus.textContent = "Please correct the errors above.";
-	    }
-	});
-    </script>
+		function validatePassword() {
+			const val = document.getElementById("password").value;
+			const err = document.getElementById("passwordError");
+			if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(val)) {
+				err.textContent = "Must include uppercase, lowercase, number & symbol.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
+
+		function validateEmail() {
+			const val = document.getElementById("email").value.trim();
+			const err = document.getElementById("emailError");
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+				err.textContent = "Enter a valid email address.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
+
+		function validatePhone() {
+			const val = document.getElementById("phone").value.trim();
+			const err = document.getElementById("phoneError");
+			if (!/^[6-9]\d{9}$/.test(val)) {
+				err.textContent = "Enter a valid 10-digit mobile number.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
+
+		function validateAddress() {
+			const val = document.getElementById("address").value.trim();
+			const err = document.getElementById("addressError");
+			if (val.length < 5) {
+				err.textContent = "Please enter your complete address.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
+
+		function validateRole() {
+			const val = document.getElementById("role").value;
+			const err = document.getElementById("roleError");
+			if (!val) {
+				err.textContent = "Please select a role.";
+				return false;
+			}
+			err.textContent = "";
+			return true;
+		}
+
+		signupForm.addEventListener("submit", function (event) {
+			const isValid =
+				validateName() &
+				validateUsername() &
+				validatePassword() &
+				validateEmail() &
+				validatePhone() &
+				validateAddress() &
+				validateRole();
+
+			if (isValid) {
+				formStatus.style.color = "#1f8b4c";
+				formStatus.textContent = "Creating your account...";
+			} else {
+				event.preventDefault();
+				formStatus.style.color = "#c62828";
+				formStatus.textContent = "Please correct the errors above.";
+			}
+		});
+	</script>
 
 </body>
 </html>

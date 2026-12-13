@@ -59,7 +59,18 @@ public class CartServlet extends HttpServlet {
 	  	    
 	  
 	   
-	   resp.sendRedirect("cart.jsp");
+	   String redirectTo = req.getParameter("redirectTo");
+
+	   if ("menu".equals(redirectTo)) {
+
+	       resp.sendRedirect(req.getContextPath()
+	               + "/MenuServlet?restaurantId=" + restaurantId + "#menu");
+
+	   } else {
+
+	       resp.sendRedirect(req.getContextPath() + "/cart.jsp");
+
+	   }
 	   
 	
 	}
@@ -109,15 +120,30 @@ public class CartServlet extends HttpServlet {
 		
 		CartItem cartItem = cart.getItems().get(menuId);
 		
-		if(quantity <1) {
-			cart.deleteItems(menuId);
-		}
+//		if(quantity <1) {
+//			cart.deleteItems(menuId);
+//		}
+//		
+//		if(cartItem !=null) {
+//			cartItem.setQuantity(quantity);
+//			
+//			cart.updateItems(cartItem);
+//		}
 		
-		if(cartItem !=null) {
-			cartItem.setQuantity(quantity);
-			
-			cart.updateItems(cartItem);
-		}
+		   if (cartItem == null) {
+		        return;
+		    }
+
+		    if (quantity <= 0) {
+
+		        cart.deleteItems(menuId);
+
+		        return;
+		    }
+
+		    cartItem.setQuantity(quantity);
+
+		    cart.updateItems(cartItem);
 		
 		
 	}

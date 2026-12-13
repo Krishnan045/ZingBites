@@ -202,7 +202,8 @@ public class MenuDaoImpl implements MenuDAO {
         float ratings = res.getFloat("ratings");
         String imagePath = res.getString("imagePath");
 
-         Menu menu = new Menu(menuId, restaurantId, itemName, description, price, isAvailable, category, createdAt, restaurantId, imagePath);
+        Menu menu = new Menu(menuId, restaurantId, itemName, description,
+                price, isAvailable, category, createdAt, ratings, imagePath);
 
         return menu;
     }

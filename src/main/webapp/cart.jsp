@@ -38,9 +38,9 @@
 		<div class="nav-actions">
 			<a href="login.html" class="nav-btn">Login</a>
 			 <a href="signUp.html"class="nav-btn">SignUp</a>
-				 <a href="cart.jsp" class="nav-btn cart-btn">Cart &#128722;</a> 
+				 
 				 <a href="profile.jsp" class="nav-btn profile-btn" title="Profile">
-				  <img src="images/banner/navbar/profile.png" alt="Profile">
+				  <img src="images/banner/navbar/profilee.webp" alt="Profile">
 			</a>
 		</div>
 	</header>
@@ -63,6 +63,8 @@
 
 		<%
 		Cart cart = (Cart) session.getAttribute("cart");
+        		
+        		
 
 		if (cart == null) {
 			cart = new Cart();
@@ -173,67 +175,88 @@
         
         <!-- Order Summary -->
 
+       <!-- Order Summary -->
         <section class="order-summary">
 
             <h2>ORDER SUMMARY</h2>
 
             <div class="summary-row">
-
                 <span>Subtotal</span>
-
                 <span>₹<%=subtotal%></span>
-
             </div>
 
             <div class="summary-row summary-total">
-
                 <span>Total</span>
-
-                <span>₹<%=subtotal %></span>
-
+                <span>₹<%=subtotal%></span>
             </div>
+
+            <% if (!cart.getItems().isEmpty()) { %>
+                <a href="checkout.jsp" class="checkout-btn">
+                    PROCEED TO CHECKOUT
+                </a>
+            <% } %>
 
         </section>
 
+        <!-- Left Side Button -->
+        <% if (!cart.getItems().isEmpty()) { %>
 
-        <!-- Bottom Buttons -->
+            <div class="bottom-actions">
+                <a href="MenuServlet?restaurantId=<%=cart.getItems().values().iterator().next().getRestaurantId()%>"
+                   class="more-items-btn">
+                    + ADD MORE ITEMS
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-cart">
+                <a href="<%=request.getContextPath()%>/RestaurantServlet#restaurants" class="more-items-btn">
+                    EXPLORE RESTAURANTS
+                </a>
+            </div>
+
+        <% } %>
+
+  </main>
+
+
+
+<!-- FOOTER -->
+	<footer class="footer" id="footer">
+		<div class="footer-content">
+
+			<div class="footer-about">
+				<div class="footer-logo">Zing<span>Bites</span></div>
+				<p>Good Food. Good Mood. Delivered Fast. Explore restaurants,
+					discover delicious meals and enjoy convenient food ordering with
+					ZingBites.</p>
+			</div>
+
+			<div class="footer-column">
+				<h3>Quick Links</h3>
+				<a href="RestaurantServlet">Home</a> 
+				<a href="#restaurants">Restaurants</a>
+				
+			</div>
+
+			<div class="footer-column">
+				<h3>Customer</h3>
+				<a href="login.html">Login</a> 
+				<a href="cart.jsp">My Cart</a> <a
+					href="#footer">Contact Us</a>
+			</div>
+
+		</div>
+
+		<div class="footer-bottom">&copy; 2026 ZingBites. All Rights
+			Reserved.</div>
+	</footer>
         
         
-        
-       <!-- Bottom Buttons -->
-
-<% if (!cart.getItems().isEmpty()) { %>
-
-    <div class="bottom-actions">
-
-        <a href="MenuServlet?restaurantId=<%=cart.getItems().values().iterator().next().getRestaurantId()%>"
-           class="more-items-btn">
-            + ADD MORE ITEMS
-        </a>
-
-        <a href="checkout.jsp" class="checkout-btn">
-            PROCEED TO CHECKOUT
-        </a>
-
-    </div>
-
-<% } else { %>
-
-    <div class="empty-cart">
         
        
-        <a href="<%=request.getContextPath()%>/RestaurantServlet#restaurants"  class="more-items-btn"> 
-            EXPLORE RESTAURANTS
-        </a>
-    </div>
-
-<% } %>
-        
-        
-        
-        
-       
-    </main>
+   
 
 </body>
 

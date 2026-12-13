@@ -13,7 +13,7 @@ public class Menu {
     private boolean isAvailable;
     private String category;
     private Timestamp createdAt;
-    private int ratings;
+    private float ratings;
     private String imagePath;
     
 
@@ -23,7 +23,7 @@ public class Menu {
 
 
 	public Menu(int menuId, int restaurantId, String itemName, String description, BigDecimal price,
-			boolean isAvailable, String category, Timestamp createdAt, int ratings, String imagePath) {
+			boolean isAvailable, String category, Timestamp createdAt, float ratings, String imagePath) {
 		super();
 		this.menuId = menuId;
 		this.restaurantId = restaurantId;
@@ -39,7 +39,7 @@ public class Menu {
 
 
 	public Menu(int restaurantId, String itemName, String description, BigDecimal price, boolean isAvailable,
-			String category, int ratings, String imagePath) {
+			String category, float ratings, String imagePath) {
 		super();
 		this.restaurantId = restaurantId;
 		this.itemName = itemName;
@@ -53,7 +53,7 @@ public class Menu {
 
 
 	public Menu(String itemName, String description, BigDecimal price, boolean isAvailable, String category,
-			int ratings, String imagePath) {
+			float ratings, String imagePath) {
 		super();
 		this.itemName = itemName;
 		this.description = description;
@@ -145,12 +145,12 @@ public class Menu {
 	}
 
 
-	public int getRatings() {
+	public float getRatings() {
 		return ratings;
 	}
 
 
-	public void setRatings(int ratings) {
+	public void setRatings(float ratings) {
 		this.ratings = ratings;
 	}
 

@@ -44,11 +44,9 @@
 		</nav>
 
 		<div class="nav-actions">
-			<a href="login.html" class="nav-btn">Login</a>
-			 <a href="signUp.html"class="nav-btn">SignUp</a>
-				 <a href="cart.jsp" class="nav-btn cart-btn">Cart &#128722;</a> 
+			 
 				 <a href="profile.jsp" class="nav-btn profile-btn" title="Profile">
-				  <img src="images/banner/navbar/profile.png" alt="Profile">
+				  <img src="images/banner/navbar/profilee.webp" alt="Profile">
 			</a>
 		</div>
 	</header>
